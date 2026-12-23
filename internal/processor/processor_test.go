@@ -255,3 +255,34 @@ func TestProcessAllocations(t *testing.T) {
 		t.Errorf("expected zero allocations, got %.2f", allocs)
 	}
 }
+
+func TestProcessorEquivalence(t *testing.T) {
+	sizes := []int{
+		0,
+		1,
+		99,
+		100,
+		101,
+		10_000,
+		1_000_000,
+	}
+
+	seeds := []uint64{42, 123, 999}
+
+	for _, n := range sizes {
+		for _, seed := range seeds {
+			txs := generator.Generate(n, seed)
+
+			value := Process(txs)
+			index := processByIndex(txs)
+			pointer := processByPointer(txs)
+
+			if value != index || value != pointer {
+				t.Fatalf(
+					"n=%d seed=%d: value=%+v index=%+v pointer=%+v",
+					n, seed, value, index, pointer,
+				)
+			}
+		}
+	}
+}
