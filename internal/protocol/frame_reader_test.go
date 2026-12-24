@@ -237,6 +237,25 @@ func BenchmarkFrameReader(b *testing.B) {
 	}
 }
 
+func BenchmarkReadFrame(b *testing.B) {
+	tx := sampleTransaction()
+	frame := Encode(tx)
+
+	r := bytes.NewReader(frame)
+
+	b.ReportAllocs()
+	b.SetBytes(FrameSize)
+
+	for b.Loop() {
+		r.Reset(frame)
+
+		_, err := ReadFrame(r)
+		if err != nil {
+			b.Fatal(err)
+		}
+	}
+}
+
 func TestFrameReaderSize(t *testing.T) {
 	var fr FrameReader
 

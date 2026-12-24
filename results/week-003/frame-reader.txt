@@ -1,10 +1,15 @@
 goos: linux
 goarch: arm64
 pkg: github.com/alessandrobessi/meridian/internal/protocol
-BenchmarkFrameReader 	170951916	        21.12 ns/op	2082.90 MB/s	       0 B/op	       0 allocs/op
-BenchmarkFrameReader 	157321149	        22.66 ns/op	1941.58 MB/s	       0 B/op	       0 allocs/op
-BenchmarkFrameReader 	170524828	        21.14 ns/op	2081.61 MB/s	       0 B/op	       0 allocs/op
-BenchmarkFrameReader 	170681758	        21.15 ns/op	2080.06 MB/s	       0 B/op	       0 allocs/op
-BenchmarkFrameReader 	168069499	        21.35 ns/op	2060.60 MB/s	       0 B/op	       0 allocs/op
+BenchmarkFrameReader 	171581455	        21.62 ns/op	2035.45 MB/s	       0 B/op	       0 allocs/op
+BenchmarkFrameReader 	170585043	        21.09 ns/op	2085.83 MB/s	       0 B/op	       0 allocs/op
+BenchmarkFrameReader 	154978584	        22.49 ns/op	1956.73 MB/s	       0 B/op	       0 allocs/op
+BenchmarkFrameReader 	170940615	        21.08 ns/op	2087.55 MB/s	       0 B/op	       0 allocs/op
+BenchmarkFrameReader 	171186032	        21.05 ns/op	2090.28 MB/s	       0 B/op	       0 allocs/op
+BenchmarkReadFrame   	100000000	        35.72 ns/op	1231.80 MB/s	      48 B/op	       1 allocs/op
+BenchmarkReadFrame   	99230448	        35.31 ns/op	1245.93 MB/s	      48 B/op	       1 allocs/op
+BenchmarkReadFrame   	98494818	        36.26 ns/op	1213.61 MB/s	      48 B/op	       1 allocs/op
+BenchmarkReadFrame   	100000000	        36.01 ns/op	1221.97 MB/s	      48 B/op	       1 allocs/op
+BenchmarkReadFrame   	100000000	        35.69 ns/op	1232.84 MB/s	      48 B/op	       1 allocs/op
 PASS
-ok  	github.com/alessandrobessi/meridian/internal/protocol	17.985s
+ok  	github.com/alessandrobessi/meridian/internal/protocol	35.821s
