@@ -10,8 +10,9 @@ import (
 // It reuses an internal buffer across consecutive reads.
 // A FrameReader is not safe for concurrent use.
 type FrameReader struct {
-	r   io.Reader
-	buf [FrameSize]byte
+	r      io.Reader
+	buf    [FrameSize]byte
+	offset int64
 }
 
 func NewFrameReader(r io.Reader) *FrameReader {
@@ -19,5 +20,17 @@ func NewFrameReader(r io.Reader) *FrameReader {
 }
 
 func (fr *FrameReader) ReadFrame() (transaction.Transaction, error) {
-	return readFrame(fr.r, fr.buf[:])
+	tx, err := readFrame(fr.r, fr.buf[:])
+
+	if err == io.EOF {
+		return transaction.Transaction{}, io.EOF
+	}
+
+	if err != nil {
+		return transaction.Transaction{}, &FrameError{Offset: fr.offset, Err: err}
+	}
+
+	fr.offset += FrameSize
+
+	return tx, nil
 }

@@ -1,0 +1,10 @@
+goos: linux
+goarch: arm64
+pkg: github.com/alessandrobessi/meridian/internal/protocol
+BenchmarkFrameReader 	144182893	        24.98 ns/op	1761.46 MB/s	       0 B/op	       0 allocs/op
+BenchmarkFrameReader 	141627625	        25.36 ns/op	1735.09 MB/s	       0 B/op	       0 allocs/op
+BenchmarkFrameReader 	144531796	        27.28 ns/op	1613.13 MB/s	       0 B/op	       0 allocs/op
+BenchmarkFrameReader 	141218398	        25.40 ns/op	1732.15 MB/s	       0 B/op	       0 allocs/op
+BenchmarkFrameReader 	143958190	        25.11 ns/op	1752.13 MB/s	       0 B/op	       0 allocs/op
+PASS
+ok  	github.com/alessandrobessi/meridian/internal/protocol	18.353s
