@@ -1,0 +1,20 @@
+goos: linux
+goarch: arm64
+pkg: github.com/alessandrobessi/meridian/internal/protocol
+BenchmarkAppendBatch             	   73630	     16347 ns/op	  210320 B/op	      18 allocs/op
+BenchmarkAppendBatch             	   73710	     16725 ns/op	  210320 B/op	      18 allocs/op
+BenchmarkAppendBatch             	   71712	     17918 ns/op	  210320 B/op	      18 allocs/op
+BenchmarkAppendBatch             	   70869	     16638 ns/op	  210320 B/op	      18 allocs/op
+BenchmarkAppendBatch             	   60696	     18588 ns/op	  210320 B/op	      18 allocs/op
+BenchmarkAppendBatchPreallocated 	  138190	      8773 ns/op	   49152 B/op	       1 allocs/op
+BenchmarkAppendBatchPreallocated 	  136627	      8726 ns/op	   49152 B/op	       1 allocs/op
+BenchmarkAppendBatchPreallocated 	  137424	      8766 ns/op	   49152 B/op	       1 allocs/op
+BenchmarkAppendBatchPreallocated 	  137173	      8736 ns/op	   49152 B/op	       1 allocs/op
+BenchmarkAppendBatchPreallocated 	  133597	      8933 ns/op	   49152 B/op	       1 allocs/op
+BenchmarkAppendBatchReuse        	  158508	      7147 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAppendBatchReuse        	  164001	      7155 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAppendBatchReuse        	  168434	      7211 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAppendBatchReuse        	  169305	      7107 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAppendBatchReuse        	  169222	      7104 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	github.com/alessandrobessi/meridian/internal/protocol	17.967s
