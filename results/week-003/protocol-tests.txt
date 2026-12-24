@@ -1,0 +1,157 @@
+=== RUN   TestEncodeInto
+--- PASS: TestEncodeInto (0.00s)
+=== RUN   TestEncodeIntoSmallBuffer
+--- PASS: TestEncodeIntoSmallBuffer (0.00s)
+=== RUN   TestEncodeIntoErrorPreservesBuffer
+--- PASS: TestEncodeIntoErrorPreservesBuffer (0.00s)
+=== RUN   TestEncodeIntoPreservesSuffix
+--- PASS: TestEncodeIntoPreservesSuffix (0.00s)
+=== RUN   TestEncodeIntoReuse
+--- PASS: TestEncodeIntoReuse (0.00s)
+=== RUN   TestAppendEncodeNil
+--- PASS: TestAppendEncodeNil (0.00s)
+=== RUN   TestAppendEncodePreservesPrefix
+--- PASS: TestAppendEncodePreservesPrefix (0.00s)
+=== RUN   TestAppendEncodeReuseCapacity
+--- PASS: TestAppendEncodeReuseCapacity (0.00s)
+=== RUN   TestAppendEncodeMultipleFrames
+--- PASS: TestAppendEncodeMultipleFrames (0.00s)
+=== RUN   TestAppendEncodeGrowth
+--- PASS: TestAppendEncodeGrowth (0.00s)
+=== RUN   TestEncodeIntoAllocations
+    buffer_test.go:226: EncodeInto allocations: 0.00
+--- PASS: TestEncodeIntoAllocations (0.00s)
+=== RUN   TestAppendEncodeAllocations
+    buffer_test.go:245: AppendEncode allocations: 0.00
+--- PASS: TestAppendEncodeAllocations (0.00s)
+=== RUN   TestDecodeGoldenVector
+--- PASS: TestDecodeGoldenVector (0.00s)
+=== RUN   TestDecodeInvalidFrameSize
+--- PASS: TestDecodeInvalidFrameSize (0.00s)
+=== RUN   TestDecodeNil
+--- PASS: TestDecodeNil (0.00s)
+=== RUN   TestDecodeInvalidPayloadLength
+--- PASS: TestDecodeInvalidPayloadLength (0.00s)
+=== RUN   TestDecodeZeroTransaction
+--- PASS: TestDecodeZeroTransaction (0.00s)
+=== RUN   TestDecodeNegativeAmounts
+--- PASS: TestDecodeNegativeAmounts (0.00s)
+=== RUN   TestDecodeIntegerBoundaries
+--- PASS: TestDecodeIntegerBoundaries (0.00s)
+=== RUN   TestDecodeBusinessValidation
+--- PASS: TestDecodeBusinessValidation (0.00s)
+=== RUN   TestDecodeImmutability
+--- PASS: TestDecodeImmutability (0.00s)
+=== RUN   TestDecodeBufferIndependence
+--- PASS: TestDecodeBufferIndependence (0.00s)
+=== RUN   TestRoundTrip
+--- PASS: TestRoundTrip (0.00s)
+=== RUN   TestDecodeAllocations
+    decoder_test.go:262: Allocations per decode: 0.00
+--- PASS: TestDecodeAllocations (0.00s)
+=== RUN   TestProtocolConstants
+--- PASS: TestProtocolConstants (0.00s)
+=== RUN   TestEncodeLength
+--- PASS: TestEncodeLength (0.00s)
+=== RUN   TestEncodeLengthPrefix
+--- PASS: TestEncodeLengthPrefix (0.00s)
+=== RUN   TestEncodeGoldenVector
+    encoder_test.go:110: Encoded frame: 00 00 00 28 01 01 00 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 01 00 00 00 00 00 00 31 37 03 D2 00 00 00 01 00 00 00 01 00 01
+--- PASS: TestEncodeGoldenVector (0.00s)
+=== RUN   TestEncodeFieldOffsets
+--- PASS: TestEncodeFieldOffsets (0.00s)
+=== RUN   TestEncodeBigEndian
+--- PASS: TestEncodeBigEndian (0.00s)
+=== RUN   TestEncodeZeroTransaction
+--- PASS: TestEncodeZeroTransaction (0.00s)
+=== RUN   TestEncodeNegativeAmount
+--- PASS: TestEncodeNegativeAmount (0.00s)
+=== RUN   TestEncodeIntegerBoundaries
+--- PASS: TestEncodeIntegerBoundaries (0.00s)
+=== RUN   TestEncodeIndependentBuffers
+--- PASS: TestEncodeIndependentBuffers (0.00s)
+=== RUN   TestEncodeDeterminism
+--- PASS: TestEncodeDeterminism (0.00s)
+=== RUN   TestFrameReaderValid
+--- PASS: TestFrameReaderValid (0.00s)
+=== RUN   TestFrameReaderConstructor
+--- PASS: TestFrameReaderConstructor (0.00s)
+=== RUN   TestFrameReaderEmpty
+--- PASS: TestFrameReaderEmpty (0.00s)
+=== RUN   TestFrameReaderTruncated
+--- PASS: TestFrameReaderTruncated (0.00s)
+=== RUN   TestFrameReaderInvalidLength
+--- PASS: TestFrameReaderInvalidLength (0.00s)
+=== RUN   TestFrameReaderMultipleFrames
+--- PASS: TestFrameReaderMultipleFrames (0.00s)
+=== RUN   TestFrameReaderFragmentedInput
+--- PASS: TestFrameReaderFragmentedInput (0.00s)
+=== RUN   TestFrameReaderIndependentInstances
+--- PASS: TestFrameReaderIndependentInstances (0.00s)
+=== RUN   TestFrameReaderUnderlyingError
+--- PASS: TestFrameReaderUnderlyingError (0.00s)
+=== RUN   TestFrameReaderAllocations
+    frame_reader_test.go:213: Allocations per frame: 0.00
+--- PASS: TestFrameReaderAllocations (0.00s)
+=== RUN   TestFrameReaderSize
+    frame_reader_test.go:243: Size: 64 bytes
+    frame_reader_test.go:244: Alignment: 8 bytes
+--- PASS: TestFrameReaderSize (0.00s)
+=== RUN   TestParseFrameValid
+--- PASS: TestParseFrameValid (0.00s)
+=== RUN   TestParseFrameNil
+--- PASS: TestParseFrameNil (0.00s)
+=== RUN   TestParseFrameIncompletePrefix
+--- PASS: TestParseFrameIncompletePrefix (0.00s)
+=== RUN   TestParseFrameIncompletePayload
+--- PASS: TestParseFrameIncompletePayload (0.00s)
+=== RUN   TestParseFrameInvalidLength
+--- PASS: TestParseFrameInvalidLength (0.00s)
+=== RUN   TestParseFrameRejectsInvalidPrefixImmediately
+--- PASS: TestParseFrameRejectsInvalidPrefixImmediately (0.00s)
+=== RUN   TestParseFrameMultipleFrames
+--- PASS: TestParseFrameMultipleFrames (0.00s)
+=== RUN   TestParseFrameTrailingBytes
+--- PASS: TestParseFrameTrailingBytes (0.00s)
+=== RUN   TestParseFrameSequentialConsumption
+--- PASS: TestParseFrameSequentialConsumption (0.00s)
+=== RUN   TestParseFramePartialFinalMessage
+--- PASS: TestParseFramePartialFinalMessage (0.00s)
+=== RUN   TestParseFrameBusinessValidation
+--- PASS: TestParseFrameBusinessValidation (0.00s)
+=== RUN   TestParseFrameImmutability
+--- PASS: TestParseFrameImmutability (0.00s)
+=== RUN   TestParseFrameAllocations
+    parser_test.go:301: Allocations per parse: 0.00
+--- PASS: TestParseFrameAllocations (0.00s)
+=== RUN   TestReadFrameValid
+--- PASS: TestReadFrameValid (0.00s)
+=== RUN   TestReadFrameEmpty
+--- PASS: TestReadFrameEmpty (0.00s)
+=== RUN   TestReadFrameIncompletePrefix
+--- PASS: TestReadFrameIncompletePrefix (0.00s)
+=== RUN   TestReadFrameMissingPayload
+--- PASS: TestReadFrameMissingPayload (0.00s)
+=== RUN   TestReadFrameIncompletePayload
+--- PASS: TestReadFrameIncompletePayload (0.00s)
+=== RUN   TestReadFrameInvalidLength
+--- PASS: TestReadFrameInvalidLength (0.00s)
+=== RUN   TestReadFrameMultiple
+--- PASS: TestReadFrameMultiple (0.00s)
+=== RUN   TestReadFrameOneByteAtATime
+--- PASS: TestReadFrameOneByteAtATime (0.00s)
+=== RUN   TestReadFrameHalfReader
+--- PASS: TestReadFrameHalfReader (0.00s)
+=== RUN   TestReadFrameDataAndEOF
+--- PASS: TestReadFrameDataAndEOF (0.00s)
+=== RUN   TestReadFrameTruncatedFinalFrame
+--- PASS: TestReadFrameTruncatedFinalFrame (0.00s)
+=== RUN   TestReadFrameUnderlyingError
+--- PASS: TestReadFrameUnderlyingError (0.00s)
+=== RUN   TestReadFramePayloadError
+--- PASS: TestReadFramePayloadError (0.00s)
+=== RUN   TestReadFrameBusinessValidation
+--- PASS: TestReadFrameBusinessValidation (0.00s)
+PASS
+coverage: 98.1% of statements
+ok  	github.com/alessandrobessi/meridian/internal/protocol	0.010s	coverage: 98.1% of statements

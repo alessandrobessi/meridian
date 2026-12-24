@@ -1,0 +1,46 @@
+internal/protocol/frame_reader.go:17:6: can inline NewFrameReader with cost 5 as: func(io.Reader) *FrameReader { return &FrameReader{...} }
+internal/protocol/reader.go:15:6: cannot inline readFrame: function too complex: cost 270 exceeds budget 80
+internal/protocol/frame_reader.go:21:6: can inline (*FrameReader).ReadFrame with cost 75 as: method(*FrameReader) func() (transaction.Transaction, error) { return transaction.Transaction(.autotmp_3), .autotmp_4 }
+internal/protocol/reader.go:10:6: can inline ReadFrame with cost 77 as: func(io.Reader) (transaction.Transaction, error) { buf = <nil>; return transaction.Transaction(.autotmp_4), .autotmp_5 }
+internal/protocol/reader.go:16:26: inlining call to io.ReadFull
+internal/protocol/reader.go:20:28: inlining call to binary.bigEndian.Uint32
+internal/protocol/reader.go:24:26: inlining call to io.ReadFull
+internal/protocol/frame_reader.go:18:9: &FrameReader{...} escapes to heap in NewFrameReader:
+internal/protocol/frame_reader.go:18:9:   flow: ~r0 ← &{storage for &FrameReader{...}}:
+internal/protocol/frame_reader.go:18:9:     from &FrameReader{...} (spill) at internal/protocol/frame_reader.go:18:9
+internal/protocol/frame_reader.go:18:9:     from return &FrameReader{...} (return) at internal/protocol/frame_reader.go:18:2
+internal/protocol/frame_reader.go:17:21: parameter r leaks to {storage for &FrameReader{...}} for NewFrameReader with derefs=0:
+internal/protocol/frame_reader.go:17:21:   flow: {storage for &FrameReader{...}} ← r:
+internal/protocol/frame_reader.go:17:21:     from FrameReader{...} (struct literal element) at internal/protocol/frame_reader.go:18:21
+internal/protocol/frame_reader.go:17:21: leaking param: r
+internal/protocol/frame_reader.go:18:9: &FrameReader{...} escapes to heap
+internal/protocol/reader.go:15:16: parameter r leaks to {heap} for readFrame with derefs=0:
+internal/protocol/reader.go:15:16:   flow: io.r ← r:
+internal/protocol/reader.go:15:16:     from io.r, io.buf := r, buf[:4] (assign-pair) at internal/protocol/reader.go:16:26
+internal/protocol/reader.go:15:16:   flow: {heap} ← io.r:
+internal/protocol/reader.go:15:16:     from io.ReadAtLeast(io.r, io.buf, len(io.buf)) (call parameter) at internal/protocol/reader.go:16:26
+internal/protocol/reader.go:15:29: parameter buf leaks to {heap} for readFrame with derefs=0:
+internal/protocol/reader.go:15:29:   flow: io.buf ← buf:
+internal/protocol/reader.go:15:29:     from buf[:4] (slice) at internal/protocol/reader.go:16:33
+internal/protocol/reader.go:15:29:     from io.r, io.buf := r, buf[:4] (assign-pair) at internal/protocol/reader.go:16:26
+internal/protocol/reader.go:15:29:   flow: {heap} ← io.buf:
+internal/protocol/reader.go:15:29:     from io.ReadAtLeast(io.r, io.buf, len(io.buf)) (call parameter) at internal/protocol/reader.go:16:26
+internal/protocol/reader.go:15:16: leaking param: r
+internal/protocol/reader.go:15:29: leaking param: buf
+internal/protocol/frame_reader.go:21:7: parameter fr leaks to {heap} for (*FrameReader).ReadFrame with derefs=0:
+internal/protocol/frame_reader.go:21:7:   flow: {heap} ← fr:
+internal/protocol/frame_reader.go:21:7:     from fr.buf (dot of pointer) at internal/protocol/frame_reader.go:22:27
+internal/protocol/frame_reader.go:21:7:     from fr.buf (address-of) at internal/protocol/frame_reader.go:22:31
+internal/protocol/frame_reader.go:21:7:     from fr.buf[:] (slice) at internal/protocol/frame_reader.go:22:31
+internal/protocol/frame_reader.go:21:7:     from readFrame(fr.r, fr.buf[:]) (call parameter) at internal/protocol/frame_reader.go:22:18
+internal/protocol/frame_reader.go:21:7: leaking param: fr
+internal/protocol/reader.go:11:6: buf escapes to heap in ReadFrame:
+internal/protocol/reader.go:11:6:   flow: {heap} ← &buf:
+internal/protocol/reader.go:11:6:     from buf (address-of) at internal/protocol/reader.go:12:25
+internal/protocol/reader.go:11:6:     from buf[:] (slice) at internal/protocol/reader.go:12:25
+internal/protocol/reader.go:11:6:     from readFrame(r, buf[:]) (call parameter) at internal/protocol/reader.go:12:18
+internal/protocol/reader.go:10:16: parameter r leaks to {heap} for ReadFrame with derefs=0:
+internal/protocol/reader.go:10:16:   flow: {heap} ← r:
+internal/protocol/reader.go:10:16:     from readFrame(r, buf[:]) (call parameter) at internal/protocol/reader.go:12:18
+internal/protocol/reader.go:10:16: leaking param: r
+internal/protocol/reader.go:11:6: moved to heap: buf

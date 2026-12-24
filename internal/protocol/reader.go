@@ -9,7 +9,10 @@ import (
 
 func ReadFrame(r io.Reader) (transaction.Transaction, error) {
 	var buf [FrameSize]byte
+	return readFrame(r, buf[:])
+}
 
+func readFrame(r io.Reader, buf []byte) (transaction.Transaction, error) {
 	if _, err := io.ReadFull(r, buf[:LengthSize]); err != nil {
 		return transaction.Transaction{}, err
 	}
@@ -25,6 +28,5 @@ func ReadFrame(r io.Reader) (transaction.Transaction, error) {
 		return transaction.Transaction{}, err
 	}
 
-	return Decode(buf[:])
-
+	return Decode(buf)
 }
