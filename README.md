@@ -1,13 +1,13 @@
 # Meridian
 
-Meridian is a Go project from BessiLabs that explores how to build a transaction dispatcher. The current implementation validates synthetic transactions in memory and aggregates purchases in a single sequential pass.
+Meridian is a Go transaction dispatcher under development at BessiLabs. It processes synthetic transactions from Go structs or binary frames, validates each record and sums accepted purchases in euro cents.
 
-**[Engineering Report 001 · The cost of slice iteration in Go](reports/week-001/README.md)**  
-How much time can a loop change save when all three implementations report zero heap allocations?
+**[Report 002 · The cost of serialization in Go](reports/week-002/README.md)**  
+Reusing the output buffer increased encoding throughput by **2.34×** for batches of 1,000 records. The receiving path processed **94.21 million frames/s** in memory, including decoding, validation and aggregation.
 
-## Run the project
+## Run the tests
 
-Use Go 1.27.5, Git and GNU Make. The current entry points are tests and benchmarks.
+Use Git, Go 1.27.5 and GNU Make. Tests and benchmarks are the current entry points.
 
 ```bash
 git clone https://github.com/alessandrobessi/meridian.git
@@ -15,60 +15,66 @@ cd meridian
 make vet
 make test
 go test -v -count=1 -run '^TestProcessMillionTransactions$' ./internal/processor
+go test -v -count=1 -run '^TestProcessFrames' ./internal/processor
 ```
 
-The last command prints the results for one million records. With seed 42, the generator sets the version to zero on every 100th record. Expect **990,000 accepted records and 10,000 rejections**.
+The [generator](internal/generator/) uses seed 42 for the reference workload. It sets the version to zero on every 100th transaction. A million-record batch should produce 990,000 accepted records and 10,000 rejections.
 
-## How a batch flows through Meridian
+## Processing model
 
 ```mermaid
 flowchart TD
-    A[Seeded generator] --> B[Validate each record]
-    B -->|Invalid| C[Count rejection]
-    B -->|Valid| D[Count acceptance]
-    D -->|Purchase| E[Add amount in euro cents]
-    D -->|Other type| F[Batch totals]
-    E --> F
-    C --> F
+    A[Go structs] --> B[Process]
+    C[Binary frames] --> D[ProcessFrames]
+    D --> E{Frame structure valid?}
+    E -->|No| F[Return error and empty result]
+    E -->|Yes| G[Decode record]
+    G --> H[Validate transaction]
+    B --> H
+    H -->|Invalid| I[Count rejection and continue]
+    H -->|Valid| J[Count acceptance and sum purchases]
 ```
 
-The [generator](internal/generator/) creates purchases, authorizations, refunds, reversals and balance inquiries. The [transaction package](internal/transaction/) defines the validation rules. The [processor](internal/processor/) returns five values for each batch. It counts all records, acceptances, rejections and accepted purchases, then reports the sum of accepted purchase amounts.
+The [processor](internal/processor/) reads each input once. Both paths share the same [validation rules](internal/transaction/) and aggregation method. The result contains total, accepted, rejected and purchase counts plus the accepted purchase amount.
 
-## Sequential benchmark
+## Binary protocol
 
-One operation validates and aggregates one million records already in memory. Each record occupies 40 bytes on the reference system. The timed loop excludes data generation, decoding, network traffic and storage.
+[MBP v1](docs/protocol/v1.md) uses a four-byte big-endian length prefix followed by a 40-byte payload. The prefix contains 40. The [codec](internal/protocol/) writes fields in protocol order, independently of their order in memory.
 
-| Loop | Median time per batch | Million records/s | Heap allocations/op |
-| --- | ---: | ---: | ---: |
-| Value · reference | 4.789 ms | 208.83 | 0 |
-| Index | 4.310 ms | 232.02 | 0 |
-| Pointer | 4.579 ms | 218.39 | 0 |
+| Function | Use it when |
+| --- | --- |
+| `Encode(tx)` | The caller needs an independent frame. |
+| `EncodeInto(dst, tx)` | The caller supplies at least 44 writable bytes. |
+| `AppendEncode(dst, tx)` | The caller builds a batch and keeps the returned slice. |
+| `Decode(frame)` | The caller has exactly one complete frame. |
+| `ProcessFrames(data)` | The caller has a contiguous batch of complete frames. |
 
-Index iteration took **10.0% less time per batch** than value iteration. These medians come from five measurements per variant on an Apple M4 running Ubuntu ARM64 in Multipass, with Go 1.27.5 and `GOMAXPROCS=1`. The variants ran in a fixed order. Meridian keeps the value loop as its reference while we investigate whether the difference persists across run orders.
+Reuse a buffer only after all readers have finished with its contents. See [ADR 0001](docs/decisions/0001-binary-records.md) for the fixed-size design.
 
-[Raw measurements](results/week-001/benchmark.txt) · [Environment](results/week-001/environment.txt) · [Method and limitations](reports/week-001/README.md)
+## Reproduce the benchmarks
 
-### Repeat the experiment
-
-Run the following command to keep the archived results intact.
+Run these commands from the repository root to preserve the archived results.
 
 ```bash
-go test -run='^$' -bench='^BenchmarkProcess' -benchmem \
-  -benchtime=3s -count=5 -cpu=1 ./internal/processor
+go test -run='^$' -bench='^BenchmarkAppendBatch' -benchmem -count=5 -cpu=1 ./internal/protocol
+go test -run='^$' -bench='^BenchmarkProcessFrames$' -benchmem -benchtime=3s -count=5 -cpu=1 ./internal/processor
 ```
 
-The equivalent `make bench` target requires Bash and **overwrites** `results/week-001/benchmark.txt`.
+The existing `make bench` target overwrites `results/week-001/benchmark.txt`.
 
-## Next experiment
+## Engineering reports
 
-The [Meridian Binary Protocol v1](docs/protocol/v1.md) defines a 40-byte record with a 4-byte length prefix. The in-memory field order differs from the wire format. The next experiment will encode fields in protocol order and compare fresh allocations with reusable buffers. Round-trip tests will check that decoding restores the original values.
+| Report | Finding | Measurements |
+| --- | --- | --- |
+| [001 · The cost of slice iteration in Go](reports/week-001/README.md) | Index iteration cut median batch time by 10.0% relative to value iteration in the first experiment. | [Week 001](results/week-001/) |
+| [002 · The cost of serialization in Go](reports/week-002/README.md) | Buffer reuse cut median encoding time from 16.725 to 7.147 µs per 1,000 frames. | [Week 002](results/week-002/) |
 
-[Design decision 0001 · Fixed-size binary records](docs/decisions/0001-binary-records.md)
+These measurements cover in-memory operations on Linux ARM64. They exclude network transport and persistent storage.
 
-Later experiments will cover bounded worker queues, TCP framing, persistence and replication.
+## Next steps
 
-## Data policy
+The next experiment will test how a stream parser handles incomplete frames, invalid lengths and multiple messages per read. Later work will cover bounded worker queues, TCP transport, persistence and replication.
 
-Use synthetic data only. Keep production messages, client code and credentials out of the repository.
+Use synthetic data only. Keep production messages, client code and credentials out of this repository.
 
 **Alessandro Bessi · BessiLabs**
