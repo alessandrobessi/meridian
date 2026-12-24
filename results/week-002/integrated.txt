@@ -1,0 +1,25 @@
+goos: linux
+goarch: arm64
+pkg: github.com/alessandrobessi/meridian/internal/processor
+BenchmarkProcessValue   	     620	   5856611 ns/op	6829.89 MB/s	       0 B/op	       0 allocs/op
+BenchmarkProcessValue   	     612	   5871529 ns/op	6812.54 MB/s	       0 B/op	       0 allocs/op
+BenchmarkProcessValue   	     607	   5902889 ns/op	6776.34 MB/s	       0 B/op	       0 allocs/op
+BenchmarkProcessValue   	     542	   6028606 ns/op	6635.03 MB/s	       0 B/op	       0 allocs/op
+BenchmarkProcessValue   	     613	   5896592 ns/op	6783.58 MB/s	       0 B/op	       0 allocs/op
+BenchmarkProcessFrames  	     343	  10480403 ns/op	4198.31 MB/s	       0 B/op	       0 allocs/op
+BenchmarkProcessFrames  	     332	  11219622 ns/op	3921.70 MB/s	       0 B/op	       0 allocs/op
+BenchmarkProcessFrames  	     337	  10628411 ns/op	4139.85 MB/s	       0 B/op	       0 allocs/op
+BenchmarkProcessFrames  	     343	  10614946 ns/op	4145.10 MB/s	       0 B/op	       0 allocs/op
+BenchmarkProcessFrames  	     343	  10461744 ns/op	4205.80 MB/s	       0 B/op	       0 allocs/op
+BenchmarkProcessIndex   	     832	   4303671 ns/op	9294.39 MB/s	       0 B/op	       0 allocs/op
+BenchmarkProcessIndex   	     842	   4293551 ns/op	9316.30 MB/s	       0 B/op	       0 allocs/op
+BenchmarkProcessIndex   	     840	   4267582 ns/op	9372.99 MB/s	       0 B/op	       0 allocs/op
+BenchmarkProcessIndex   	     840	   4271770 ns/op	9363.80 MB/s	       0 B/op	       0 allocs/op
+BenchmarkProcessIndex   	     841	   5584225 ns/op	7163.03 MB/s	       0 B/op	       0 allocs/op
+BenchmarkProcessPointer 	     710	   4861596 ns/op	8227.75 MB/s	       0 B/op	       0 allocs/op
+BenchmarkProcessPointer 	     831	   4554510 ns/op	8782.50 MB/s	       0 B/op	       0 allocs/op
+BenchmarkProcessPointer 	     798	   4494370 ns/op	8900.02 MB/s	       0 B/op	       0 allocs/op
+BenchmarkProcessPointer 	     842	   4714724 ns/op	8484.06 MB/s	       0 B/op	       0 allocs/op
+BenchmarkProcessPointer 	     735	   5615429 ns/op	7123.23 MB/s	       0 B/op	       0 allocs/op
+PASS
+ok  	github.com/alessandrobessi/meridian/internal/processor	74.530s

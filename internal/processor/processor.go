@@ -10,23 +10,26 @@ type Result struct {
 	PurchaseAmount int64
 }
 
+func (r *Result) accumulate(tx transaction.Transaction) {
+	r.Total++
+
+	if err := tx.Validate(); err != nil {
+		r.Rejected++
+		return
+	}
+	r.Accepted++
+
+	if tx.Type == transaction.Purchase {
+		r.Purchases++
+		r.PurchaseAmount += tx.Amount
+	}
+}
+
 func Process(txs []transaction.Transaction) Result {
 	var res Result
 
-	res.Total = uint64(len(txs))
-
 	for _, tx := range txs {
-		if err := tx.Validate(); err != nil {
-			res.Rejected++
-			continue
-		}
-
-		res.Accepted++
-
-		if tx.Type == transaction.Purchase {
-			res.Purchases++
-			res.PurchaseAmount += tx.Amount
-		}
+		res.accumulate(tx)
 	}
 
 	return res

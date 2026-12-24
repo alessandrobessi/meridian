@@ -1,0 +1,35 @@
+goos: linux
+goarch: arm64
+pkg: github.com/alessandrobessi/meridian/internal/protocol
+BenchmarkEncodeDataset/N=1         	645973590	         5.494 ns/op	8008.22 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=1         	671849152	         5.358 ns/op	8212.16 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=1         	664213479	         5.423 ns/op	8113.84 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=1         	670537948	         5.380 ns/op	8178.64 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=1         	652031346	         6.237 ns/op	7054.94 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=100       	 5036908	       697.9 ns/op	6304.96 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=100       	 5793409	       613.7 ns/op	7169.43 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=100       	 4804035	       768.1 ns/op	5728.17 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=100       	 5418037	       793.6 ns/op	5544.43 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=100       	 5205772	       641.2 ns/op	6861.75 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=1000      	  538212	      6445 ns/op	6827.30 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=1000      	  561898	      6400 ns/op	6875.41 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=1000      	  550534	      6462 ns/op	6809.06 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=1000      	  553896	      6428 ns/op	6845.01 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=1000      	  565515	      6437 ns/op	6835.96 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=10000     	   53948	     66412 ns/op	6625.32 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=10000     	   54327	     68159 ns/op	6455.47 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=10000     	   50454	     68536 ns/op	6419.94 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=10000     	   54244	     66607 ns/op	6605.87 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=10000     	   47713	     68747 ns/op	6400.29 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=100000    	    5304	    679502 ns/op	6475.33 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=100000    	    5144	    793753 ns/op	5543.28 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=100000    	    4729	    751284 ns/op	5856.64 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=100000    	    4992	    717706 ns/op	6130.64 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=100000    	    4986	    766125 ns/op	5743.19 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=1000000   	     346	   8795127 ns/op	5002.77 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=1000000   	     486	   7196364 ns/op	6114.20 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=1000000   	     508	   7797520 ns/op	5642.82 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=1000000   	     530	   6721721 ns/op	6545.94 MB/s	       0 B/op	       0 allocs/op
+BenchmarkEncodeDataset/N=1000000   	     522	   6839242 ns/op	6433.46 MB/s	       0 B/op	       0 allocs/op
+PASS
+ok  	github.com/alessandrobessi/meridian/internal/protocol	108.892s
