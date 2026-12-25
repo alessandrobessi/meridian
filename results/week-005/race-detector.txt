@@ -1,0 +1,70 @@
+=== RUN   TestUnsafeCounterConcurrent
+==================
+WARNING: DATA RACE
+Read at 0x00c0000145f8 by goroutine 11:
+  github.com/alessandrobessi/meridian/internal/metrics.(*UnsafeCounter).Inc()
+      /home/ubuntu/projects/meridian/internal/metrics/unsafe_counter.go:8 +0x40
+  github.com/alessandrobessi/meridian/internal/metrics.TestUnsafeCounterConcurrent.func1()
+      /home/ubuntu/projects/meridian/internal/metrics/race_demo_test.go:22 +0x3c
+
+Previous write at 0x00c0000145f8 by goroutine 12:
+  github.com/alessandrobessi/meridian/internal/metrics.(*UnsafeCounter).Inc()
+      /home/ubuntu/projects/meridian/internal/metrics/unsafe_counter.go:8 +0x50
+  github.com/alessandrobessi/meridian/internal/metrics.TestUnsafeCounterConcurrent.func1()
+      /home/ubuntu/projects/meridian/internal/metrics/race_demo_test.go:22 +0x3c
+
+Goroutine 11 (running) created at:
+  sync.(*WaitGroup).Go()
+      /usr/local/go/src/sync/waitgroup.go:238 +0x6c
+  testing.tRunner()
+      /usr/local/go/src/testing/testing.go:2195 +0x164
+  testing.(*T).Run.gowrap1()
+      /usr/local/go/src/testing/testing.go:2260 +0x34
+
+Goroutine 12 (running) created at:
+  sync.(*WaitGroup).Go()
+      /usr/local/go/src/sync/waitgroup.go:238 +0x6c
+  testing.tRunner()
+      /usr/local/go/src/testing/testing.go:2195 +0x164
+  testing.(*T).Run.gowrap1()
+      /usr/local/go/src/testing/testing.go:2260 +0x34
+==================
+==================
+WARNING: DATA RACE
+Write at 0x00c0000145f8 by goroutine 11:
+  github.com/alessandrobessi/meridian/internal/metrics.(*UnsafeCounter).Inc()
+      /home/ubuntu/projects/meridian/internal/metrics/unsafe_counter.go:8 +0x50
+  github.com/alessandrobessi/meridian/internal/metrics.TestUnsafeCounterConcurrent.func1()
+      /home/ubuntu/projects/meridian/internal/metrics/race_demo_test.go:22 +0x3c
+
+Previous write at 0x00c0000145f8 by goroutine 12:
+  github.com/alessandrobessi/meridian/internal/metrics.(*UnsafeCounter).Inc()
+      /home/ubuntu/projects/meridian/internal/metrics/unsafe_counter.go:8 +0x50
+  github.com/alessandrobessi/meridian/internal/metrics.TestUnsafeCounterConcurrent.func1()
+      /home/ubuntu/projects/meridian/internal/metrics/race_demo_test.go:22 +0x3c
+
+Goroutine 11 (running) created at:
+  sync.(*WaitGroup).Go()
+      /usr/local/go/src/sync/waitgroup.go:238 +0x6c
+  testing.tRunner()
+      /usr/local/go/src/testing/testing.go:2195 +0x164
+  testing.(*T).Run.gowrap1()
+      /usr/local/go/src/testing/testing.go:2260 +0x34
+
+Goroutine 12 (running) created at:
+  sync.(*WaitGroup).Go()
+      /usr/local/go/src/sync/waitgroup.go:238 +0x6c
+  testing.tRunner()
+      /usr/local/go/src/testing/testing.go:2195 +0x164
+  testing.(*T).Run.gowrap1()
+      /usr/local/go/src/testing/testing.go:2260 +0x34
+==================
+    race_demo_test.go:35: Expected: 400000
+    race_demo_test.go:36: Observed: 343652
+    race_demo_test.go:37: Lost: 56348 (14.09%)
+    race_demo_test.go:40: got 343652, want 400000
+    testing.go:1867: race detected during execution of test
+--- FAIL: TestUnsafeCounterConcurrent (0.00s)
+FAIL
+FAIL	github.com/alessandrobessi/meridian/internal/metrics	0.008s
+FAIL
