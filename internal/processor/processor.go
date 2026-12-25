@@ -10,6 +10,14 @@ type Result struct {
 	PurchaseAmount int64
 }
 
+func (r *Result) Merge(other Result) {
+	r.Accepted += other.Accepted
+	r.Total += other.Total
+	r.Purchases += other.Purchases
+	r.PurchaseAmount += other.PurchaseAmount
+	r.Rejected += other.Rejected
+}
+
 func (r *Result) Add(tx transaction.Transaction) {
 	r.accumulate(tx)
 }
