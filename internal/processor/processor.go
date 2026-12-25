@@ -10,6 +10,10 @@ type Result struct {
 	PurchaseAmount int64
 }
 
+func (r *Result) Add(tx transaction.Transaction) {
+	r.accumulate(tx)
+}
+
 func (r *Result) accumulate(tx transaction.Transaction) {
 	r.Total++
 
