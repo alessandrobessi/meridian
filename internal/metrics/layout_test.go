@@ -26,4 +26,9 @@ func TestCounterMemoryLayout(t *testing.T) {
 		"MutexCounter: %d bytes",
 		unsafe.Sizeof(MutexCounter{}),
 	)
+
+	t.Logf(
+		"AtomicCounter: %d bytes",
+		unsafe.Sizeof(AtomicCounter{}),
+	)
 }

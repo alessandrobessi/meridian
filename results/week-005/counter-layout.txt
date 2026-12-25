@@ -3,6 +3,7 @@
     layout_test.go:15: sync.Mutex: 8 bytes
     layout_test.go:20: UnsafeCounter: 8 bytes
     layout_test.go:25: MutexCounter: 16 bytes
+    layout_test.go:30: AtomicCounter: 8 bytes
 --- PASS: TestCounterMemoryLayout (0.00s)
 PASS
 ok  	github.com/alessandrobessi/meridian/internal/metrics	0.001s
