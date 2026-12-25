@@ -2,8 +2,9 @@
 
 Meridian is a Go transaction dispatcher under development at BessiLabs. It processes synthetic transactions from Go structs or binary frames, validates each record and sums accepted purchases in euro cents.
 
-**[Report 003 · From bytes to messages in Go](reports/week-003/README.md)**  
-Meridian now reads fragmented streams, reports the byte offset of a failed frame and reuses a 44-byte buffer. The reader with offset tracking measured 25.36 ns per successful in-memory read and zero heap allocations per operation.
+**[Report 004 · Measuring a Go worker pool](reports/week-004/README.md)**
+
+Meridian now supports a single consumer, a worker pool and channel-based fan-in. At GOMAXPROCS=1, sequential processing reached 180.38 million transactions/s. The fastest channel pipeline reached 41.38 million/s on the same workload.
 
 ## Run the tests
 
@@ -36,6 +37,10 @@ flowchart TD
 ```
 
 The [processor](internal/processor/) reads each input once. Both paths share the same [validation rules](internal/transaction/) and aggregation method. The result contains total, accepted, rejected and purchase counts plus the accepted purchase amount.
+
+## Concurrent processing
+
+The [pipeline](internal/pipeline/) sends transactions through a bounded channel. RunPool returns one result per worker. RunFanIn merges partial results as workers finish. Run `bash scripts/check-ids.sh` to check 10,000 IDs under the race detector. Run `bash scripts/bench-week-004.sh` to repeat the checks and generate a comparison table with Python 3.
 
 ## Binary protocol
 
@@ -82,12 +87,13 @@ The existing `make bench` target overwrites `results/week-001/benchmark.txt`.
 | [001 · The cost of slice iteration in Go](reports/week-001/README.md) | Index iteration cut median batch time by 10.0% relative to value iteration in the first experiment. | [Week 001](results/week-001/) |
 | [002 · The cost of serialization in Go](reports/week-002/README.md) | Buffer reuse cut median encoding time from 16.725 to 7.147 µs per 1,000 frames. | [Week 002](results/week-002/) |
 | [003 · From bytes to messages in Go](reports/week-003/README.md) | The reusable reader eliminated the measured per-frame heap allocation. Three codec fuzz runs passed across 95,646,421 executions. | [Week 003](results/week-003/) |
+| [004 · Measuring a Go worker pool](reports/week-004/README.md) | Sequential processing led all 48 channel configurations. | [Week 004](results/week-004/rerun/) |
 
 These measurements cover in-memory operations on Linux ARM64. They exclude network transport and persistent storage.
 
 ## Next steps
 
-The next experiment will send decoded transactions through a bounded worker pool. The first tests will check that every submitted ID completes exactly once. Later work will cover TCP transport, persistence and replication.
+Test whether sending batches through a channel reduces the cost per transaction. Later work will cover TCP transport, persistence and replication.
 
 Use synthetic data only. Keep production messages, client code and credentials out of this repository.
 
