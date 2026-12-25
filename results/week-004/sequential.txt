@@ -1,0 +1,20 @@
+goos: linux
+goarch: arm64
+pkg: github.com/alessandrobessi/meridian/internal/pipeline
+BenchmarkSequential     	    2185	    551827 ns/op	7248.64 MB/s	       0 B/op	       0 allocs/op
+BenchmarkSequential     	    2200	    545569 ns/op	7331.80 MB/s	       0 B/op	       0 allocs/op
+BenchmarkSequential     	    2167	    593107 ns/op	6744.14 MB/s	       0 B/op	       0 allocs/op
+BenchmarkSequential     	    2127	    558122 ns/op	7166.89 MB/s	       0 B/op	       0 allocs/op
+BenchmarkSequential     	    2164	    617786 ns/op	6474.74 MB/s	       0 B/op	       0 allocs/op
+BenchmarkSequential-2   	    2175	    551386 ns/op	7254.44 MB/s	       0 B/op	       0 allocs/op
+BenchmarkSequential-2   	    2151	    554090 ns/op	7219.05 MB/s	       0 B/op	       0 allocs/op
+BenchmarkSequential-2   	    2149	    546678 ns/op	7316.93 MB/s	       0 B/op	       0 allocs/op
+BenchmarkSequential-2   	    2178	    550303 ns/op	7268.73 MB/s	       0 B/op	       0 allocs/op
+BenchmarkSequential-2   	    2151	    554316 ns/op	7216.10 MB/s	       0 B/op	       0 allocs/op
+BenchmarkSequential-4   	    2139	    546510 ns/op	7319.17 MB/s	       0 B/op	       0 allocs/op
+BenchmarkSequential-4   	    2215	    542940 ns/op	7367.29 MB/s	       0 B/op	       0 allocs/op
+BenchmarkSequential-4   	    2173	    544341 ns/op	7348.34 MB/s	       0 B/op	       0 allocs/op
+BenchmarkSequential-4   	    2112	    558938 ns/op	7156.43 MB/s	       0 B/op	       0 allocs/op
+BenchmarkSequential-4   	    2192	    549387 ns/op	7280.84 MB/s	       0 B/op	       0 allocs/op
+PASS
+ok  	github.com/alessandrobessi/meridian/internal/pipeline	18.170s

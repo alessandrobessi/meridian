@@ -1,0 +1,62 @@
+=== RUN   TestRunPoolDistribution
+    pool_test.go:240: Worker 0: 22564 transactions (22.56%)
+    pool_test.go:240: Worker 1: 25579 transactions (25.58%)
+    pool_test.go:240: Worker 2: 28466 transactions (28.47%)
+    pool_test.go:240: Worker 3: 23391 transactions (23.39%)
+--- PASS: TestRunPoolDistribution (0.01s)
+=== RUN   TestRunPoolDistribution
+    pool_test.go:240: Worker 0: 22478 transactions (22.48%)
+    pool_test.go:240: Worker 1: 26525 transactions (26.52%)
+    pool_test.go:240: Worker 2: 27015 transactions (27.02%)
+    pool_test.go:240: Worker 3: 23982 transactions (23.98%)
+--- PASS: TestRunPoolDistribution (0.01s)
+=== RUN   TestRunPoolDistribution
+    pool_test.go:240: Worker 0: 25878 transactions (25.88%)
+    pool_test.go:240: Worker 1: 22831 transactions (22.83%)
+    pool_test.go:240: Worker 2: 19753 transactions (19.75%)
+    pool_test.go:240: Worker 3: 31538 transactions (31.54%)
+--- PASS: TestRunPoolDistribution (0.01s)
+=== RUN   TestRunPoolDistribution
+    pool_test.go:240: Worker 0: 14461 transactions (14.46%)
+    pool_test.go:240: Worker 1: 36837 transactions (36.84%)
+    pool_test.go:240: Worker 2: 32279 transactions (32.28%)
+    pool_test.go:240: Worker 3: 16423 transactions (16.42%)
+--- PASS: TestRunPoolDistribution (0.01s)
+=== RUN   TestRunPoolDistribution
+    pool_test.go:240: Worker 0: 31402 transactions (31.40%)
+    pool_test.go:240: Worker 1: 27025 transactions (27.02%)
+    pool_test.go:240: Worker 2: 22946 transactions (22.95%)
+    pool_test.go:240: Worker 3: 18627 transactions (18.63%)
+--- PASS: TestRunPoolDistribution (0.01s)
+=== RUN   TestRunPoolDistribution
+    pool_test.go:240: Worker 0: 25185 transactions (25.19%)
+    pool_test.go:240: Worker 1: 18622 transactions (18.62%)
+    pool_test.go:240: Worker 2: 29630 transactions (29.63%)
+    pool_test.go:240: Worker 3: 26563 transactions (26.56%)
+--- PASS: TestRunPoolDistribution (0.01s)
+=== RUN   TestRunPoolDistribution
+    pool_test.go:240: Worker 0: 24028 transactions (24.03%)
+    pool_test.go:240: Worker 1: 27480 transactions (27.48%)
+    pool_test.go:240: Worker 2: 32694 transactions (32.69%)
+    pool_test.go:240: Worker 3: 15798 transactions (15.80%)
+--- PASS: TestRunPoolDistribution (0.01s)
+=== RUN   TestRunPoolDistribution
+    pool_test.go:240: Worker 0: 23165 transactions (23.16%)
+    pool_test.go:240: Worker 1: 19418 transactions (19.42%)
+    pool_test.go:240: Worker 2: 25870 transactions (25.87%)
+    pool_test.go:240: Worker 3: 31547 transactions (31.55%)
+--- PASS: TestRunPoolDistribution (0.01s)
+=== RUN   TestRunPoolDistribution
+    pool_test.go:240: Worker 0: 23652 transactions (23.65%)
+    pool_test.go:240: Worker 1: 25621 transactions (25.62%)
+    pool_test.go:240: Worker 2: 20594 transactions (20.59%)
+    pool_test.go:240: Worker 3: 30133 transactions (30.13%)
+--- PASS: TestRunPoolDistribution (0.01s)
+=== RUN   TestRunPoolDistribution
+    pool_test.go:240: Worker 0: 27200 transactions (27.20%)
+    pool_test.go:240: Worker 1: 25653 transactions (25.65%)
+    pool_test.go:240: Worker 2: 24182 transactions (24.18%)
+    pool_test.go:240: Worker 3: 22965 transactions (22.96%)
+--- PASS: TestRunPoolDistribution (0.01s)
+PASS
+ok  	github.com/alessandrobessi/meridian/internal/pipeline	0.078s
