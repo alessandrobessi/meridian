@@ -33,15 +33,16 @@ func BenchmarkChannelCapacity(b *testing.B) {
 	txs := generator.Generate(benchmarkSize, benchmarkSeed)
 	want := processor.Process(txs)
 
-	b.SetBytes(int64(len(txs)) * 40)
-	b.ReportAllocs()
-
 	for _, capacity := range capacities {
 		b.Run(fmt.Sprintf("capacity=%d", capacity),
 			func(b *testing.B) {
-				got := Run(txs, capacity)
-				if got != want {
-					b.Fatalf("got %+v, want %+v", got, want)
+				b.SetBytes(int64(len(txs)) * 40)
+				b.ReportAllocs()
+				for b.Loop() {
+					got := Run(txs, capacity)
+					if got != want {
+						b.Fatalf("got %+v, want %+v", got, want)
+					}
 				}
 			})
 	}
@@ -53,21 +54,22 @@ func BenchmarkWorkerPool(b *testing.B) {
 	txs := generator.Generate(benchmarkSize, benchmarkSeed)
 	want := processor.Process(txs)
 
-	b.SetBytes(int64(len(txs)) * 40)
-	b.ReportAllocs()
-
 	for _, w := range workers {
 		b.Run(fmt.Sprintf("workers=%d", w),
 			func(b *testing.B) {
-				results := RunPool(txs, w, capacity)
-				var got processor.Result
+				b.SetBytes(int64(len(txs)) * 40)
+				b.ReportAllocs()
+				for b.Loop() {
+					results := RunPool(txs, w, capacity)
+					var got processor.Result
 
-				for _, result := range results {
-					got.Merge(result)
-				}
+					for _, result := range results {
+						got.Merge(result)
+					}
 
-				if got != want {
-					b.Fatalf("got %+v, want %+v", got, want)
+					if got != want {
+						b.Fatalf("got %+v, want %+v", got, want)
+					}
 				}
 			})
 	}
@@ -79,15 +81,16 @@ func BenchmarkFanIn(b *testing.B) {
 	txs := generator.Generate(benchmarkSize, benchmarkSeed)
 	want := processor.Process(txs)
 
-	b.SetBytes(int64(len(txs)) * 40)
-	b.ReportAllocs()
-
 	for _, w := range workers {
 		b.Run(fmt.Sprintf("workers=%d", w),
 			func(b *testing.B) {
-				got := RunFanIn(txs, w, capacity)
-				if got != want {
-					b.Fatalf("got %+v, want %+v", got, want)
+				b.SetBytes(int64(len(txs)) * 40)
+				b.ReportAllocs()
+				for b.Loop() {
+					got := RunFanIn(txs, w, capacity)
+					if got != want {
+						b.Fatalf("got %+v, want %+v", got, want)
+					}
 				}
 			})
 	}
