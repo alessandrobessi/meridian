@@ -2,9 +2,9 @@
 
 Meridian is a Go transaction dispatcher under development at BessiLabs. It processes synthetic transactions from Go structs or binary frames, validates each record and sums accepted purchases in euro cents.
 
-**[Report 004 · Measuring a Go worker pool](reports/week-004/README.md)**
+**[Report 005 · When does a counter need to be shared?](reports/week-005/README.md)**
 
-Meridian now supports a single consumer, a worker pool and channel-based fan-in. At GOMAXPROCS=1, sequential processing reached 180.38 million transactions/s. The fastest channel pipeline reached 41.38 million/s on the same workload.
+At four workers and GOMAXPROCS=4, a shared atomic counter took 5.55 ns per increment and a mutex took 43.75 ns. Worker-local counters publish only a final result. [Compare all 93 configurations](reports/week-005/measurements.md) or browse the [engineering Q&A](reports/questions.md).
 
 ## Run the tests
 
@@ -88,6 +88,7 @@ The existing `make bench` target overwrites `results/week-001/benchmark.txt`.
 | [002 · The cost of serialization in Go](reports/week-002/README.md) | Buffer reuse cut median encoding time from 16.725 to 7.147 µs per 1,000 frames. | [Week 002](results/week-002/) |
 | [003 · From bytes to messages in Go](reports/week-003/README.md) | The reusable reader eliminated the measured per-frame heap allocation. Three codec fuzz runs passed across 95,646,421 executions. | [Week 003](results/week-003/) |
 | [004 · Measuring a Go worker pool](reports/week-004/README.md) | Sequential processing led all 48 channel configurations. | [Week 004](results/week-004/rerun/) |
+| [005 · Shared counters](reports/week-005/README.md) | Atomic updates beat the mutex in all 15 matched configurations. A separate reset test exposed lost updates. | [Week 005](results/week-005/) |
 
 These measurements cover in-memory operations on Linux ARM64. They exclude network transport and persistent storage.
 
